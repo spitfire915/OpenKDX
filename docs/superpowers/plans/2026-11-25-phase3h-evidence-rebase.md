@@ -43,6 +43,7 @@
 - **R5 — the GUI is scripted with xdotool** (user's choice), with a "connect + one chat line works" exit gate before any recapture; a step that resists scripting after a bounded effort (Task 4 budget) falls back to the user over VNC for that step only, recorded as a ruling.
 - **R6 — order:** docs PR + unstacking first (Tasks 1–3), lab second (Tasks 4–6).
 - **R7 — our 15 OpenKDX captures stay OpenKDX's record**; nothing in this plan edits them beyond the Decoded-by lines.
+- **R9 — stack shape (user, 2026-11-25):** #90 and #91 independent on `upstream/main`; #92–#96 stack on #90 because of the typed `ServerSettings` dependency.
 - **R8 — `win-tracker-basic` frame 1 is trimmed with `editcap -r … 1` into `linux-tracker-startup`** as he asked, even though the client in that capture was the Wine client (frame 1 is server→tracker; the client never appears in it), with the #101 header written by hand in `kdx-lab up`'s form.
 
 ---
@@ -106,7 +107,7 @@ OpenKDX:
 - Produces: new tips T90…T96; the ownership table (per branch, the files it carries) reused by Task 6.
 
 - [ ] **Step 1 — Ownership.** From Phase 3G's Task 5 report method (`git diff --name-only <parent> <tip>` of the current branches, then content from M1), minus everything Task 1 deleted. `up/typed-server-settings` now carries `server_info.rs`, `administration.md`, `server_settings_layout.rs`, `server_settings_rename.rs` (+ its fixture if new), `ChatRecord::decode_with_len` — and nothing of #89. `up/client-mock-notice` carries `chat.rs`'s `flags`/`FLAG_ACTION`/`is_action` with the `chat.md` row tagged `[I]` (R2). `up/dissect-inventory` carries `--inventory`, its test, `docs/dissect`, and **the inventories of his existing notes only if #91 already did that** (it did not: the inventories were of our notes — so #91 carries the feature, test and doc; no note changes).
-- [ ] **Step 2 — Cut:** #90 and #91 from `upstream/main`; #92 from `upstream/main`; #93 from T92; #94 from T93; #95 from T94; #96 from T95. Topic commits as in 3G (3–8 per branch, Opus-trailered by whoever writes them, bodies with reasons and "Public API: …", 80 columns). kdx-legacy's `server_stg.rs` depends on #90's types: #96 therefore depends on #90 too — **ruling needed at execution**: either #96 is cut on T90+T95 (a merge base of two chains, which GitHub shows as "based on #95 and #90"), or #96 carries a copy of #90's `server_info.rs` change (no: duplicate). Record: cut #96 from T95 with T90 merged in (`git merge --no-ff T90` as the first commit of #96's branch is ugly; prefer: cut #92–#96 from **T90**, since `set_server_name` in #94 needs typed settings anyway — then only #90 is a shared base, which is what he can review first). Decide, ledger it.
+- [ ] **Step 2 — Cut** (user's ruling 2026-11-25, R9): #90 and #91 each from `upstream/main`, independent of everything; #92 from **T90** (the typed `ServerSettings` is needed by `set_server_name` in #94 and `server_stg.rs` in #96, and the chain #92→#96 is real), #93 from T92, #94 from T93, #95 from T94, #96 from T95. Topic commits as in 3G (3–8 per branch, trailer naming the model that writes them, bodies with reasons and "Public API: …", 80 columns). Each PR body says "based on #90" (for #92) or "based on #N" (the one below).
 - [ ] **Step 3 — Verify per branch** (gitlint over `upstream/main..HEAD`, check-docs, codespell, clippy 1.96, fmt, `cargo test --workspace`, blocklist); `--force-with-lease`. Tree check: merging all tips reproduces M1 minus nothing (`git diff --stat <octopus of tips> main` empty).
 - [ ] **Step 4 — Texts** for the user: each PR's body rewritten (prose, no hard wrap, `spitfire915/kdx#N`, "based on main" / "based on #90"); a reply on #90 that lists his comments and the commits, noting the capture-bound test now cites `linux-server-settings` 41/80.
 - [ ] **Step 5 — Ledger row 3H-2.**
@@ -163,7 +164,6 @@ Each scenario follows his inline recipe verbatim (the note's steps quote the com
 
 ## Open points (decide at execution, ledger the ruling)
 
-- Task 2 Step 2: the base of #92–#96 (T90 vs `upstream/main` + duplicated types). Plan's preference: T90.
 - Whether the 600/604 success-Status fact gets its own capture (`linux-news-status`) or rides in `linux-chat-ban`.
 - `linux-tracker-startup`'s Server state names a non-shared password (`openkdx-lab`): acceptable because no frame uses it, or re-record with his lab (`up linux-tracker-startup`, server + tracker start, no client) — the latter is five minutes once Task 4 works; prefer re-recording.
 - Xvfb vs a real display: his tool hard-codes `/tmp/.X11-unix/X0`; Xvfb `:0` satisfies it. If the lab box already runs an X server on :0 for our Wine scenarios, reuse it.
