@@ -67,8 +67,6 @@ WINCLASS=kdxclient.exe
 LNXCLASS=KDX
 start_winclient() {
   local name=${1:-labuser}
-  # The fork names captures from the Windows client win-<scenario>, the rest cli-<scenario>.
-  FORK_CAPTURE_PREFIX=win-
   "$LAB" winclient start >/dev/null
   ui_first_run_client "$name" $WINCLASS
   PALETTE=$(ui_wait_sized KDX 164x310 20 $WINCLASS) || { echo "no palette window" >&2; exit 1; }
@@ -222,14 +220,14 @@ scenario_end() {
     fi
   } > "$CAPTURES/$SCENARIO.md"
   # The decoded message inventory, from kdx-dissect in the kdx checkout
-  # (spec §6.1); crates/kdx-dissect/tests/inventory.rs checks the fork's copy.
+  # (spec §6.1).
   local kdx_src="${OPENKDX_KDX_SRC:-$HOME/kdx-src}"
   if [[ -f "$kdx_src/Cargo.toml" ]] && { command -v cargo >/dev/null 2>&1 || [[ -x "$HOME/.cargo/bin/cargo" ]]; }; then
     {
       echo
       echo "## Messages"
       echo
-      echo "Decoded by \`kdx-dissect captures/${FORK_CAPTURE_PREFIX:-cli-}$SCENARIO.pcapng --inventory --password openkdx-lab${INVENTORY_EXTRA_ARGS:+ $INVENTORY_EXTRA_ARGS}\`; checked by \`crates/kdx-dissect/tests/inventory.rs\` in the kdx fork."
+      echo "Decoded by \`kdx-dissect captures/$SCENARIO.pcapng --inventory --password openkdx-lab${INVENTORY_EXTRA_ARGS:+ $INVENTORY_EXTRA_ARGS}\`."
       echo
       # shellcheck disable=SC2086
       PATH="$HOME/.cargo/bin:$PATH" cargo run -q -p kdx-dissect --manifest-path "$kdx_src/Cargo.toml" -- \
