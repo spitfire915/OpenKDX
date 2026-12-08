@@ -41,9 +41,9 @@ Every capture starts before the client connects, so each holds the full
 handshake; a transfer connection (`files-basic`) is keyed by the session key
 its parent received in 105 Server Info.
 
-The same bytes are `captures/win-<name>.pcapng` / `captures/cli-<name>.pcapng` in the kdx fork
-(https://github.com/spitfire915/kdx), where `kdx-dissect` audits them and
-`kdx-proto` fact tests read fixtures exported from them.
+These captures are this repository's record; the kdx fork has no copy. A fact
+that goes upstream is recorded again with the maintainer's lab (`lab/kdx-lab`)
+by the native client, and that capture lives only in the fork.
 
 Decoding, with the fork checked out beside this repository as `../kdx`:
 
